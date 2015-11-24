@@ -1,15 +1,14 @@
-### class `pal.Store(path, [opts])`
+### class `pal.BinaryStore([opts])`
 
 + `path` {String} Path to store file.
 + `opts` {Object} Options.
 
-
-#### `store.get(key, cb)`
+#### `store._copy(key, buf)`
 
 + `key` {Buffer} Key to get.
-+ `cb(err, val)` {Function} Callback.
++ `buf` {Buffer} Destination buffer.
 
-Retrieve a single key.
+Retrieves bytes for a given key. Returns the number of bytes written (or `-1` if the key wasn't found).
 
 
 #### `store.createReadStream()`
