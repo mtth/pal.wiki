@@ -1,14 +1,8 @@
 ### class `pal.Store(path)`
 
-+ `path` {String} Path to store file.
++ `path` {String} Path to data file.
 
-#### `store.get(key)`
-
-+ `key` {Buffer} Key to get.
-
-Returns bytes for a given key.
-
-#### `store.copy(key, buf)`
+#### `store.read(key, buf)`
 
 + `key` {Buffer} Key to get.
 + `buf` {Buffer} Destination buffer.
@@ -22,7 +16,8 @@ Get a readable stream of all the store's keys and values (`{key, value}`).
 #### `Store.createWriteStream([opts])`
 
 + `opts` {Object} Options.
-  + `path` {String} Optional file path. If unspecified, this function will return a duplex stream which can then be piped to another stream (e.g. a socket).
+  + `path` {String} Optional file path. If specified, the duplex stream will be piped to this file.
   + `noDistinct` {Boolean} Allow the last value written for a key to overwrite previous ones. By default, an error is thrown when a duplicate key is encountered. 
+  + `createStream` {Function} Stream factory function used to buffer value writes. Defaults to a pass-through stream keeping all values in memory.
 
-Returns a writable stream which will create a store on `'end'`. It expects objects `{key, value}` (where both values are `Buffer`s).
+Returns a duplex stream which will create a store on `'end'`. It expects objects `{key, value}` (where both values are `Buffer`s).
