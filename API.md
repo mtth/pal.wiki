@@ -21,7 +21,7 @@ Returns a buffer containing the store's metadata (if any).
 + `key` {Buffer} Key to get.
 + `buf` {Buffer} Destination buffer.
 
-Copies bytes for a given key. Returns the number of bytes written, `0` if the key wasn't found and `~N` if the buffer was too short (where `N` is the positive number of bytes by which it was short).
+Copies bytes for a given key. Returns the number of bytes written, `-1` if the key wasn't found and `~N` if the buffer was too short (where `N` is the positive number of bytes by which it was short).
 
 #### `store.createReadStream()`
 
