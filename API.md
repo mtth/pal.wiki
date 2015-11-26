@@ -7,7 +7,19 @@
 + `key` {Buffer} Key to get.
 + `buf` {Buffer} Destination buffer.
 
-Copies bytes for a given key. Returns the number of bytes written, `0` if the key wasn't found and `-N` if the buffer was too short. (Much faster than `store.get`.)
+Copies bytes for a given key. Returns the number of bytes written, `0` if the key wasn't found and `-N` if the buffer was too short.
+
+#### `store.getTimestamp()`
+
+Get store creation timestamp.
+
+#### `store.getNumKeys()`
+
+Get total number of keys.
+
+#### `store.getMetadata()`
+
+Returns a buffer containing the store's metadata (if any).
 
 #### `store.createReadStream()`
 
@@ -16,7 +28,8 @@ Get a readable stream of all the store's keys and values (`{key, value}`).
 #### `Store.createWriteStream([opts])`
 
 + `opts` {Object} Options.
-  + `path` {String} Optional file path. If specified, the duplex stream will be piped to this file.
+  + `metadata` {Buffer} Store metadata, accessible via `store.getMetadata`.
+  + `path` {String} File path. If specified, the duplex stream will be piped to this file.
   + `noDistinct` {Boolean} Allow the last value written for a key to overwrite previous ones. By default, an error is thrown when a duplicate key is encountered. 
   + `createStream` {Function} Stream factory function used to buffer value writes. Defaults to a pass-through stream keeping all values in memory.
 
