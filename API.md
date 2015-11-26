@@ -1,13 +1,8 @@
-### class `pal.Store(path)`
+### Class `pal.Store(path)`
 
 + `path` {String} Path to data file.
 
-#### `store.read(key, buf)`
-
-+ `key` {Buffer} Key to get.
-+ `buf` {Buffer} Destination buffer.
-
-Copies bytes for a given key. Returns the number of bytes written, `0` if the key wasn't found and `~N` if the buffer was too short (where `N` is the positive number of bytes by which it was short).
+Load a store from an existing file. See `Store.createWriteStream` for how to create such a file.
 
 #### `store.getTimestamp()`
 
@@ -20,6 +15,13 @@ Get total number of keys.
 #### `store.getMetadata()`
 
 Returns a buffer containing the store's metadata (if any).
+
+#### `store.read(key, buf)`
+
++ `key` {Buffer} Key to get.
++ `buf` {Buffer} Destination buffer.
+
+Copies bytes for a given key. Returns the number of bytes written, `0` if the key wasn't found and `~N` if the buffer was too short (where `N` is the positive number of bytes by which it was short).
 
 #### `store.createReadStream()`
 
