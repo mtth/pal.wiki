@@ -30,7 +30,7 @@ Get a readable stream of all the store's keys and values (`{key, value}`).
 + `opts` {Object} Options.
   + `metadata` {Buffer} Store metadata, accessible via `store.getMetadata`.
   + `path` {String} File path. If specified, the duplex stream will be piped to this file.
-  + `noDistinct` {Boolean} Allow the last value written for a key to overwrite previous ones. By default, an error is thrown when a duplicate key is encountered. 
+  + `noDistinct` {Boolean} Allow the last value written for a key to overwrite previous ones (or delete an existing key if `undefined` is passed as value). By default, an error is thrown when a duplicate key is encountered. 
   + `createStream` {Function} Stream factory function used to buffer value writes. Defaults to a pass-through stream keeping all values in memory.
 
 Returns a duplex stream which will create a store on `'end'`. It expects objects `{key, value}` (where both values are `Buffer`s).
