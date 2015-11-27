@@ -27,11 +27,11 @@ Copies bytes for a given key. Returns the number of bytes written, `-1` if the k
 
 Get a readable stream of all the store's keys and values (`{key, value}`).
 
-#### `Store.createWriteStream([opts])`
+#### `Store.createWriteStream(path, [opts])`
 
++ `path` {String} File path, where the file will be stored.
 + `opts` {Object} Options.
   + `metadata` {Buffer} Store metadata, accessible via `store.getMetadata`.
-  + `path` {String} File path. If specified, the duplex stream will be piped to this file.
   + `noDistinct` {Boolean} Allow the last value written for a key to overwrite previous ones (or delete an existing key if `undefined` is passed as value). By default, an error is thrown when a duplicate key is encountered. 
 
-Returns a duplex stream which will create a store on `'end'`. It expects objects `{key, value}` (where both are `Buffer`s).
+Returns a writable stream which will create a store on `'end'`. It expects objects `{key, value}` (where both are `Buffer`s).
