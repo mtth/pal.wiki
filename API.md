@@ -11,9 +11,9 @@ Get store information, for example:
 ```javascript
 {
   creationTimestamp: 124154232,
-  numValues: 73891,
-  indexSize: 12098,
-  dataSize: 9078324
+  numValues: 13891, // Total number of values in the store.
+  indexSize: 92098, // Index size in bytes.
+  dataSize: 9078324 // Data size in bytes.
 }
 ```
 
