@@ -8,9 +8,9 @@ Load a store from an existing file. See `Store.createWriteStream` for how to cre
 
 Get store creation timestamp.
 
-#### `store.getNumKeys()`
+#### `store.getNumValues()`
 
-Get total number of keys.
+Get total number of values. If the store wasn't fully compacted, this might be greater than the actual number of active keys.
 
 #### `store.getMetadata()`
 
@@ -32,6 +32,7 @@ Get a readable stream of all the store's keys and values (`{key, value}`).
 + `path` {String} File path, where the file will be stored.
 + `opts` {Object} Options.
   + `metadata` {Buffer} Store metadata, accessible via `store.getMetadata`.
+  + `compactionThreshold` {Number} Ratio of overwritten keys to active keys over which the store will be compacted (`1` is never compact). Defaults to `0.1`.
   + `noDistinct` {Boolean} Allow the last value written for a key to overwrite previous ones (or delete an existing key if `undefined` is passed as value). By default, an error is thrown when a duplicate key is encountered. 
 
 Returns a writable stream which will create a store on `'end'`. It expects objects `{key, value}` (where both are `Buffer`s).
