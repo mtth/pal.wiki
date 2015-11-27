@@ -37,7 +37,9 @@ Get a readable stream of all the store's keys and values (`{key, value}`).
 + `path` {String} File path, where the file will be stored.
 + `opts` {Object} Options.
   + `metadata` {Buffer} Store metadata, accessible via `store.getMetadata`.
-  + `compactionThreshold` {Number} Ratio of overwritten keys to active keys over which the store will be compacted (`1` is never compact). Defaults to `0.1`.
+  + `loadFactor` {Number} Index load factor. Closer to `1` will yield a more compact index at the cost of more collisions. Defaults to `0.6`.
   + `noDistinct` {Boolean} Allow the last value written for a key to overwrite previous ones (or delete an existing key if `undefined` is passed as value). By default, an error is thrown when a duplicate key is encountered. 
+  + `compactionThreshold` {Number} Only applicable when `noDistinct` is set. Ratio of active values to all values under which the store will be compacted (e.g. `0.9` would trigger compaction when 10% of values are orphaned). Defaults to `0.8`.
+
 
 Returns a writable stream which will create a store on `'end'`. It expects objects `{key, value}` (where both are `Buffer`s).
