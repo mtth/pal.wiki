@@ -32,7 +32,7 @@ Copies bytes for a given key. Returns the number of bytes written, `-1` if the k
 
 Get a readable stream of all the store's keys and values (`{key, value}`).
 
-#### `Store.createWriteStream(path, [opts])`
+#### `Store.createWriteStream(path, [opts,] [cb])`
 
 + `path` {String} File path, where the file will be stored.
 + `opts` {Object} Options.
@@ -40,6 +40,6 @@ Get a readable stream of all the store's keys and values (`{key, value}`).
   + `loadFactor` {Number} Index load factor. Closer to `1` will yield a more compact index at the cost of more collisions. Defaults to `0.6`.
   + `noDistinct` {Boolean} Allow the last value written for a key to overwrite previous ones (or delete an existing key if `undefined` is passed as value). By default, an error is thrown when a duplicate key is encountered. 
   + `compactionThreshold` {Number} Only applicable when `noDistinct` is set. Ratio of active values to all values under which the store will be compacted (e.g. `0.9` would trigger compaction when 10% of values are orphaned). Defaults to `0.8`.
-
++ `cb(err)` {Function} Function called when the store has been created. If an error occurred, it will be passed as single argument.
 
 Returns a writable stream which will create a store on `'end'`. It expects objects `{key, value}` (where both are `Buffer`s).
