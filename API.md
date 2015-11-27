@@ -4,13 +4,18 @@
 
 Load a store from an existing file. See `Store.createWriteStream` for how to create such a file.
 
-#### `store.getTimestamp()`
+#### `store.getStatistics()`
 
-Get store creation timestamp.
+Get store information, for example:
 
-#### `store.getNumValues()`
-
-Get total number of values. If the store wasn't fully compacted, this might be greater than the actual number of active keys.
+```javascript
+{
+  creationTimestamp: 124154232,
+  numValues: 73891,
+  indexSize: 12098,
+  dataSize: 9078324
+}
+```
 
 #### `store.getMetadata()`
 
