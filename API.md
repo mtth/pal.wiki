@@ -54,7 +54,7 @@ Returns a writable stream which will create a store on `'end'`. It expects objec
 
 + `path` {String} Path to data file.
 
-Subclass of [`Db`](#class-paldbpath-codecs), all its prototype methods are available.
+Subclass of [`Db`](#class-paldbpath-codecs), all its prototype methods are available. Note that Avro codecs are embedded in the data file, so there is no need to specify them here.
 
 #### `AvroDb.createWriteStream(path, types, [opts,] [cb])`
 
