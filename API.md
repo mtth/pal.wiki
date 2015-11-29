@@ -1,3 +1,10 @@
+Available databases:
+
++ [`Db`](#class-paldbpath-codecs), generic class supporting arbitrary serialization.
++ [`AvroDb`](#class-palavrodbpath), optimized for Avro serialization.
+
+---
+
 ### Class `pal.Db(path, [opts])`
 
 + `path` {String} Path to data file.
