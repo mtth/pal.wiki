@@ -31,6 +31,7 @@ Get a readable stream of all the store's keys and values (`{key, value}`).
 #### `Db.createWriteStream(path, [codecs,] [opts,] [cb])`
 
 + `path` {String} File path, where the file will be stored.
++ `codecs` {Object} Codecs `{keyCodec, valueCodec}`. The default is JSON serialization.
 + `opts` {Object} Options.
   + `loadFactor` {Number} Index load factor. Closer to `1` will yield a more compact index at the cost of more collisions. Defaults to `0.6`.
   + `noDistinct` {Boolean} Allow the last value written for a key to overwrite previous ones (or delete an existing key if `undefined` is passed as value). By default, an error is thrown when a duplicate key is encountered. 
@@ -46,7 +47,7 @@ Returns a writable stream which will create a store on `'end'`. It expects objec
 
 Subclass of `pal.Db`, all its prototype methods are available.
 
-#### `Db.createWriteStream(path, types, [opts,] [cb])`
+#### `AvroDb.createWriteStream(path, types, [opts,] [cb])`
 
 + `path` {String} File path, where the file will be stored.
 + `types` {Object} Key and value types `{keyType, valueType}`.
