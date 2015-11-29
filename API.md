@@ -1,6 +1,6 @@
 Available databases:
 
-+ [`Db`](#class-paldbpath-codecs), generic class supporting arbitrary serialization.
++ [`Db`](#class-paldbpath-opts), generic class supporting arbitrary serialization.
 + [`AvroDb`](#class-palavrodbpath), optimized for Avro serialization.
 
 ---
