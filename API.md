@@ -11,7 +11,7 @@ Get store information, for example:
 
 ```javascript
 {
-  creationDate: Sat Nov 28 2015 21:06:49 GMT-0800 (PST),
+  creationDate: 'Sat Nov 28 2015 21:06:49 GMT-0800 (PST)',
   numValues: 13891, // Total number of values in the store.
   indexSize: 92098, // Index size in bytes.
   dataSize: 9078324 // Data size in bytes.
@@ -20,7 +20,7 @@ Get store information, for example:
 
 #### `db.get(key, [defaultValue])`
 
-+ `key` {Buffer} Key to get.
++ `key` {...} Key to get.
 + `defaultValue` {...} Value returned when the key isn't found.
 
 Retrieve a key's value.
