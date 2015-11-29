@@ -1,7 +1,7 @@
 ### Class `pal.Db(path, [codecs])`
 
 + `path` {String} Path to data file.
-+ `codecs` {Object} Codecs `{keyCodec, valueCodec}`. The default is JSON serialization.
++ `codecs` {Object} Codecs `{keyCodec, valueCodec}`. These should match those used to create the file. Defaults to JSON serialization.
 
 Load a store from an existing file. See [`Db.createWriteStream`](#dbcreatewritestreampath-codecs-opts-cb) for how to create such a file.
 
