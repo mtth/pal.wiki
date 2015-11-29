@@ -3,11 +3,11 @@
 + `path` {String} Path to data file.
 + `codecs` {Object} Codecs `{keyCodec, valueCodec}`. The default is JSON serialization.
 
-Load a store from an existing file. See `Store.createWriteStream` for how to create such a file.
+Load a store from an existing file. See [`Db.createWriteStream`](#dbcreatewritestreampath-codecs-opts-cb) for how to create such a file.
 
 #### `db.getStatistics()`
 
-Get store information, for example:
+Get database information, for example:
 
 ```javascript
 {
@@ -46,7 +46,7 @@ Returns a writable stream which will create a store on `'end'`. It expects objec
 
 + `path` {String} Path to data file.
 
-Subclass of `pal.Db`, all its prototype methods are available.
+Subclass of [`Db`](#class-paldbpath-codecs), all its prototype methods are available.
 
 #### `AvroDb.createWriteStream(path, types, [opts,] [cb])`
 
