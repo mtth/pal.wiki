@@ -18,9 +18,10 @@ Get store information, for example:
 }
 ```
 
-#### `db.get(key)`
+#### `db.get(key, [defaultValue])`
 
 + `key` {Buffer} Key to get.
++ `defaultValue` {...} Value returned when the key isn't found.
 
 Retrieve a key's value.
 
