@@ -9,7 +9,8 @@ Available databases:
 
 + `path` {String} Path to data file.
 + `opts` {Object} Options:
-  + `codecs` {Object} Codecs `{keyCodec, valueCodec}`. These should match those used to create the file. Defaults to JSON serialization.
+  + `keyCodec` {Codec} Key codec. Should match that used to create the file. Defaults to JSON serialization.
+  + `valueCodec` {Codec} Value codec. Should match that used to create the file. Defaults to JSON serialization.
 
 Load a store from an existing file. See [`Db.createWriteStream`](#dbcreatewritestreampath-codecs-opts-cb) for how to create such a file.
 
@@ -41,7 +42,8 @@ Get a readable stream of all the store's keys and values (`{key, value}`).
 
 + `path` {String} File path, where the file will be stored.
 + `opts` {Object} Options.
-  + `codecs` {Object} Codecs `{keyCodec, valueCodec}`. The default is JSON serialization.
+  + `keyCodec` {Codec} Key codec. Defaults to JSON serialization.
+  + `valueCodec` {Codec} Value codec. Defaults to JSON serialization.
   + `loadFactor` {Number} Index load factor. Closer to `1` will yield a more compact index at the cost of more collisions. Defaults to `0.6`.
   + `noDistinct` {Boolean} Allow the last value written for a key to overwrite previous ones (or delete an existing key if `undefined` is passed as value). By default, an error is thrown when a duplicate key is encountered. 
   + `compactionThreshold` {Number} Only applicable when `noDistinct` is set. Ratio of active values to all values under which the store will be compacted (e.g. `0.9` would trigger compaction when 10% of values are orphaned). Defaults to `0.8`.
