@@ -56,10 +56,14 @@ Returns a writable stream which will create a store on `'end'`. It expects objec
 
 Subclass of [`Db`](#class-paldbpath-codecs), all its prototype methods are available. Note that Avro codecs are embedded in the data file, so there is no need to specify them here.
 
-#### `AvroDb.createWriteStream(path, types, [opts,] [cb])`
+#### `db.getSchemas()`
+
+Get serialization schemas `{keySchema, valueSchema}`.
+
+#### `AvroDb.createWriteStream(path, schemas, [opts,] [cb])`
 
 + `path` {String} File path, where the file will be stored.
-+ `types` {Object} Key and value types `{keyType, valueType}`.
++ `schemas` {Object} Key and value schemas `{keySchema, valueSchema}`.
 + `opts` {Object} Options.
   + `loadFactor` {Number} Index load factor. Closer to `1` will yield a more compact index at the cost of more collisions. Defaults to `0.6`.
   + `noDistinct` {Boolean} Allow the last value written for a key to overwrite previous ones (or delete an existing key if `undefined` is passed as value). By default, an error is thrown when a duplicate key is encountered. 
