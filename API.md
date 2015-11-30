@@ -56,10 +56,6 @@ Returns a writable stream which will create a store on `'end'`. It expects objec
 
 Subclass of [`Db`](#class-paldbpath-codecs), all its prototype methods are available. Note that Avro codecs are embedded in the data file, so there is no need to specify them here.
 
-#### `db.getSchemas()`
-
-Get serialization schemas `{keySchema, valueSchema}`.
-
 #### `AvroDb.createWriteStream(path, schemas, [opts,] [cb])`
 
 + `path` {String} File path, where the file will be stored.
